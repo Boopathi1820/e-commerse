@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1> list of the players </h1>
+
+<style>
+table{
+    width: 100px;
+    border-collapse:collapse;
+}
+thead th,
+tbody td{
+    border:1px solid black;
+    padding: 10px;
+    text-align:center;
+
+}
+
+</style>
+
+<table>
+    <thead>
+        <tr>
+            <th>players_name</th>
+            <th>Total_matches</th>
+            <th>Score</th>
+            <th>Average</th>
+            <th>update</th>
+            <th>delete</th>
+            
+        </tr>
+    </thead>
+    <tbody>
+        {% for TeamSheet in players_list %}
+        
+        <tr>
+            <td> {{TeamSheet.player_name}} </td>
+            <td> {{TeamSheet.total_matches}} </td>
+            <td> {{TeamSheet.score}} </td>
+            <td> {{TeamSheet.average}} </td>
+            <td>
+                 <a href ="{% url 'player_update' TeamSheet.id %}">
+                 <button>update</button>
+                 </a>
+                
+            </td> 
+            <td>
+                <a href ="{% url 'player_delete' TeamSheet.id %}">
+                 <button>delete</button>
+                 </a>
+            </td>
+        </tr>    
+        
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% endblock %}
